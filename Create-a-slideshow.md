@@ -1,7 +1,5 @@
 The plugin adds new items in the WordPress dashboard sidebar menu: Slideshows and Add Slideshows.
 
-![](http://awbauer.cms-devl.bu.edu/tech/files/2014/05/v2slideshow-gettingstarted.jpg)
-
 To create a new slideshow:
 
 1. Click Add Slideshow in the WordPress dashboard sidebar.
@@ -10,3 +8,5 @@ To create a new slideshow:
 4. Click the Add New Slide button to add more slides.
 5. When you are finished, click Create Slideshow.
 6. You can always go back in to edit slides and change options — you don’t need to finish it all at once!
+
+![](http://awbauer.cms-devl.bu.edu/tech/files/2014/05/v2slideshow-gettingstarted.jpg)
