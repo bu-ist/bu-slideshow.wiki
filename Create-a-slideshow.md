@@ -10,3 +10,5 @@ To create a new slideshow:
 6. You can always go back in to edit slides and change options — you don’t need to finish it all at once!
 
 ![](http://awbauer.cms-devl.bu.edu/tech/files/2014/05/v2slideshow-gettingstarted.jpg)
+
+Adapted from http://bu.edu/tech/services/comm/websites/www/wordpress/how-to/create-slideshows/
