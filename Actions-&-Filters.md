@@ -1,5 +1,6 @@
 ## Actions
-Coming in v2.2.1
+### bu_slideshow_enqueued (upcoming release: v2.2.1)
+Action fires after slideshow is fully enqueued, before rendering. 
 
 ## Filters
 ### bu_slideshow_caption_positions
