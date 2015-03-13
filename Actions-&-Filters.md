@@ -1,7 +1,5 @@
 ## Actions
 ### bu_slideshow_enqueued 
-_Available in upcoming release: v2.2.1_
-
 Action fires after slideshow is fully enqueued, before rendering. 
    
 
@@ -19,7 +17,52 @@ $caption_positions = array(
     'Bottom Center' => 'caption-bottom-center', 
     'Bottom Left' => 'caption-bottom-left'
 );
-```  
+```
+---
+### bu_slideshow_slide_html
+Allows customization of output slide HTML. Use in combination with `bu_slideshow_slide_templates` for a full-featured templating system. 
+```php
+add_filter( 'bu_slideshow_slide_html', 'slideshow_slide_apply_template', 10, 2 );
+function slideshow_slide_apply_template( $html, $slide ){ 
+	return $html; 
+}
+```
+```
+BU_Slide Object
+(
+    [additional_styles] => ''
+    [caption] => Array
+        (
+            [html] => '<div class="bu-slide-caption caption-bottom-right"><p class="bu-slide-caption-title"><a href="http://www.bu.edu/tech/services/support/desktop/repair/">Desktop Repair Services</a></p><p class="bu-slide-caption-text">Expert, manufacturer-authorized installation, configuration, or repair services on your personal or University-owned computers. <a href="http://www.bu.edu/tech/services/support/desktop/repair/">Learn more &raquo;</a></p></div>'
+            [link] => 'http://www.bu.edu/tech/services/support/desktop/repair/'
+            [title] => 'Desktop Repair Services'
+            [text] => 'Expert, manufacturer-authorized installation, configuration, or repair services on your personal or University-owned computers. <a href="http://www.bu.edu/tech/services/support/desktop/repair/">Learn more &raquo;</a>'
+            [position] => 'caption-bottom-right'
+        )
+    [image_id] => 79452
+    [image_html] => '<a href="http://www.bu.edu/tech/services/support/desktop/repair/"><img src="/tech/files/2014/05/desktop-repair-slide1.jpg" alt="desktop-repair-slide1" /></a>'
+    [image_size] => 'full'
+    [template_id] => 'test-template'
+    [template_options] => Array
+        (
+            [name] => 'testing 1234'
+        )
+    [order] => 5
+    [view] => 'public'
+)
+```
+---
+### bu_slideshow_slide_templates
+Allows modification of available templates. Passes array of current template IDs. Array of template details must (minimally) include a `name` value. Additional attributes can be added to the array & will be returned with the `bu_slideshow_slide_html` filter.
+```php
+add_filter('bu_slideshow_slide_templates', 'slideshow_add_templates' );
+
+function slideshow_add_templates( $templates ){ 
+    $templates['test-template'] = array( 'name' => 'testing 1234' );
+    $templates['test-template1'] = array( 'name' => 'testing1 1234' );
+    return $templates; 
+}
+```
 ---
 ### bu_slideshow_supported_post_types
 Controls visibility of the "Add Slideshow" button on the post edit screen. Passes array of supported post types.
