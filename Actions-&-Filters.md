@@ -60,6 +60,13 @@ add_filter('bu_slideshow_slide_templates', 'slideshow_add_templates' );
 function slideshow_add_templates( $templates ){ 
     $templates['test-template'] = array( 'name' => 'testing 1234' );
     $templates['test-template1'] = array( 'name' => 'testing1 1234' );
+    $templates['haz-fields'] = array( 
+        'name' => 'Template Haz Fields', 
+        'custom_fields' => array( 
+            'ticket_url' => 'Ticket URL', 
+            'special_message' => 'Special Message' 
+            )
+        );
     return $templates; 
 }
 ```
