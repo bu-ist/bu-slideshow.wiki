@@ -19,6 +19,25 @@ $caption_positions = array(
 );
 ```
 ---
+### bu_slideshow_slide_templates
+Allows modification of available templates. Passes array of current template IDs. Array of template details must (minimally) include a `name` value. Additional attributes can be added to the array & will be returned with the `bu_slideshow_slide_html` filter.
+```php
+add_filter('bu_slideshow_slide_templates', 'slideshow_add_templates' );
+
+function slideshow_add_templates( $templates ){ 
+    $templates['test-template'] = array( 'name' => 'testing 1234' );
+    $templates['test-template1'] = array( 'name' => 'testing1 1234' );
+    $templates['haz-fields'] = array( 
+        'name' => 'Template Haz Fields', 
+        'custom_fields' => array( 
+            'ticket_url' => 'Ticket URL', 
+            'special_message' => 'Special Message' 
+            )
+        );
+    return $templates; 
+}
+```
+---
 ### bu_slideshow_slide_html
 Allows customization of output slide HTML. Use in combination with `bu_slideshow_slide_templates` for a full-featured templating system. 
 ```php
@@ -50,25 +69,6 @@ BU_Slide Object
     [order] => 5
     [view] => 'public'
 )
-```
----
-### bu_slideshow_slide_templates
-Allows modification of available templates. Passes array of current template IDs. Array of template details must (minimally) include a `name` value. Additional attributes can be added to the array & will be returned with the `bu_slideshow_slide_html` filter.
-```php
-add_filter('bu_slideshow_slide_templates', 'slideshow_add_templates' );
-
-function slideshow_add_templates( $templates ){ 
-    $templates['test-template'] = array( 'name' => 'testing 1234' );
-    $templates['test-template1'] = array( 'name' => 'testing1 1234' );
-    $templates['haz-fields'] = array( 
-        'name' => 'Template Haz Fields', 
-        'custom_fields' => array( 
-            'ticket_url' => 'Ticket URL', 
-            'special_message' => 'Special Message' 
-            )
-        );
-    return $templates; 
-}
 ```
 ---
 ### bu_slideshow_supported_post_types
