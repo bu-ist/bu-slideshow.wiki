@@ -20,7 +20,7 @@ $caption_positions = array(
 ```
 ---
 ### bu_slideshow_slide_templates
-Allows modification of available templates. Passes array of current template IDs. Array of template details must (minimally) include a `name` value. Additional attributes can be added to the array & will be returned with the `bu_slideshow_slide_html` filter.
+Allows modification of available templates. Passes array of current template IDs. Array of template details must (minimally) include a `label` value. Additional attributes can be added to the array & will be returned with the `bu_slideshow_slide_html` filter.
 ```php
 add_filter('bu_slideshow_slide_templates', 'slideshow_add_templates' );
 
