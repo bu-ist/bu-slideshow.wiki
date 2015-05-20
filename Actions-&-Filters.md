@@ -30,8 +30,14 @@ function slideshow_add_templates( $templates ){
     $templates['haz-fields'] = array( 
         'name' => 'Template Haz Fields', 
         'custom_fields' => array( 
-            'ticket_url' => 'Ticket URL', 
-            'special_message' => 'Special Message' 
+            'ticket_url' => array(
+                    'type' => 'text', 
+                    'label' => 'Ticket URL', 
+                ),
+            'special_message' => array(
+                    'type' => 'text', 
+                    'label' => 'Special Message', 
+                ), 
             )
         );
     return $templates; 
