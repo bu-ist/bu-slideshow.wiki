@@ -83,6 +83,15 @@ Controls visibility of the "Add Slideshow" button on the post edit screen. Passe
 // default
 $supported_post_types = array('page', 'post');
 ```
+Example:
+```php
+add_filter('bu_slideshow_supported_post_types', 'THEMENAME_bu_slideshow_supported_post_types');
+
+function THEMENAME_bu_slideshow_supported_post_types() {
+        $supported_post_types = array('page', 'post','CUSTOM-POST-TYPE-NAME');
+        return $supported_post_types;
+}
+```
 ---
 ### bu_slideshow_insert_slideshow_screens
 Allows the "Add Slideshow" button to be placed on other editor screens. Passes an array of `screen_id` values, as pulled from `$current_screen->id`.
