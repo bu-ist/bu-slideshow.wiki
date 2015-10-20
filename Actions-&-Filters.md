@@ -92,6 +92,8 @@ function THEMENAME_bu_slideshow_supported_post_types() {
         return $supported_post_types;
 }
 ```
+> **Note:** This filter is called with a priority of 99 in the plugin. If you're having trouble getting this to work, try setting this to a priority higher than that.
+
 ---
 ### bu_slideshow_insert_slideshow_screens
 Allows the "Add Slideshow" button to be placed on other editor screens. Passes an array of `screen_id` values, as pulled from `$current_screen->id`.
